@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Un invito speciale ✨</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Sfondo neutro elegante: sabbia / tortora chiaro */
+            background: linear-gradient(135deg, #f5f2eb 0%, #e3dcd2 100%);
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            padding: 36px 24px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(44, 42, 39, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .emoji {
+            font-size: 56px;
+            margin-bottom: 14px;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        h1 {
+            color: #2c2a27;
+            font-size: 22px;
+            margin-bottom: 12px;
+            line-height: 1.35;
+        }
+
+        p {
+            color: #6b665f;
+            font-size: 15px;
+            margin-bottom: 26px;
+            line-height: 1.5;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            min-height: 50px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 13px 26px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        #yesBtn {
+            background: #2c2a27;
+            color: #fdfbf7;
+            box-shadow: 0 8px 20px rgba(44, 42, 39, 0.22);
+        }
+
+        #yesBtn:hover {
+            background: #423f3b;
+        }
+
+        #yesBtn:active {
+            transform: scale(0.96);
+        }
+
+        #noBtn {
+            background: #ebe6de;
+            color: #6b665f;
+            z-index: 20;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .details-box {
+            background: #f8f6f2;
+            border: 1.5px dashed #b5a998;
+            border-radius: 16px;
+            padding: 16px;
+            margin-top: 18px;
+            color: #2c2a27;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .details-box strong {
+            color: #7d6e5d;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SCHERMATA 1: LA DOMANDA -->
+    <div class="card" id="questionCard">
+        <div class="emoji">✨</div>
+        <!-- MODIFICA IL NOME QUI SOTTO -->
+        <h1>Che ne dici di vederci quindi in questo giorni?</h1>
+        <p>Prometto niente posti noiosi, solo ottima compagnia e qualcosa di buono da bere o mangiare.</p>
+        
+        <div class="buttons">
+            <button id="yesBtn">Sì, volentieri! ✨</button>
+            <button id="noBtn">No 😅</button>
+        </div>
+    </div>
+
+    <!-- SCHERMATA 2: DOPO AVER CLICCATO SÌ -->
+    <div class="card hidden" id="successCard">
+        <div class="emoji">🥂</div>
+        <h1>Perfetto!</h1>
+        <p>Sapevo che avresti detto di sì. Ecco i dettagli:</p>
+        
+        <!-- MODIFICA DATA, ORA E POSTO QUI SOTTO -->
+        <div class="details-box">
+            📅 <strong>Quando:</strong> 26 o 27, scegli tu.<br>
+            ⏰ <strong>Ora:</strong> Quando vuoi, che sia pomeriggio o di sera.<br>
+            📍 <strong>Dove:</strong> In un posto molto carino(spero).
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const questionCard = document.getElementById('questionCard');
+        const successCard = document.getElementById('successCard');
+
+        function moveNoButton() {
+            const padding = 20;
+            const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+            const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+            
+            const x = Math.max(padding, Math.random() * maxX);
+            const y = Math.max(padding, Math.random() * maxY);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        }
+
+        noBtn.addEventListener('mouseover', moveNoButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveNoButton();
+        }, { passive: false });
+
+        yesBtn.addEventListener('click', () => {
+            questionCard.classList.add('hidden');
+            successCard.classList.remove('hidden');
+
+            confetti({
+                particleCount: 120,
+                spread: 80,
+                origin: { y: 0.6 },
+                colors: ['#2c2a27', '#d4af37', '#b5a998', '#ffffff']
+            });
+        });
+    </script>
+</body>
+</html>
